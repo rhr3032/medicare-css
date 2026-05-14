@@ -4855,7 +4855,7 @@
 
       <!-- ══ ACTION BAR ══ -->
       <div style="background:linear-gradient(90deg,var(--qm-navy),#203A60);border-radius:10px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-        <button class="sm-btn sm-green"  onclick="smAddEmployee()"><i class="ti ti-plus"></i> Add</button>
+        <button class="sm-btn sm-green"  onclick="smOpenAddModal()"><i class="ti ti-plus"></i> Add</button>
         <button class="sm-btn sm-amber"  onclick="smEditEmployee()"><i class="ti ti-edit"></i> Edit</button>
         <button class="sm-btn sm-teal"   onclick="smAddSignature()"><i class="ti ti-writing"></i> Add Signature</button>
         <button class="sm-btn sm-navy"   onclick="smCardPrint()"><i class="ti ti-id-badge-2"></i> Card Print</button>
@@ -4942,7 +4942,7 @@
 
       <!-- ══ ACTION BAR ══ -->
       <div style="background:linear-gradient(90deg,var(--qm-navy),#203A60);border-radius:10px;padding:10px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
-        <button class="um-btn um-blue"    onclick="umAdd()"><i class="ti ti-plus"></i> Add</button>
+        <button class="um-btn um-blue"    onclick="umOpenAddModal()"><i class="ti ti-plus"></i> Add</button>
         <button class="um-btn um-amber"   onclick="umEdit()"><i class="ti ti-edit"></i> Edit</button>
         <button class="um-btn um-orange"  onclick="umDisable()"><i class="ti ti-ban"></i> Disable</button>
         <button class="um-btn um-red"     onclick="umDelete()"><i class="ti ti-trash"></i> Delete</button>
@@ -5005,6 +5005,212 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- ════ ADD STAFF MODAL ════ -->
+    <div id="sm-add-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;">
+      <div style="background:#fff;border-radius:12px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.2);">
+        <!-- Modal Header -->
+        <div style="background:linear-gradient(90deg,var(--qm-navy),#1B4A7A);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="color:#fff;font-size:15px;font-weight:700;"><i class="ti ti-user-plus" style="margin-right:8px;"></i>Add New Staff</span>
+          <button onclick="smCloseAddModal()" style="background:transparent;border:none;color:#fff;cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button>
+        </div>
+
+        <!-- Modal Content -->
+        <div style="padding:20px;">
+          <!-- Personal Information -->
+          <div style="margin-bottom:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--qm-navy);border-left:3px solid var(--qm-teal);padding-left:10px;margin-bottom:12px;">Personal Information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">First Name <span style="color:#E84040;">*</span></label>
+                <input type="text" class="sc-input" id="sm-add-fname" placeholder="Enter first name" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Last Name <span style="color:#E84040;">*</span></label>
+                <input type="text" class="sc-input" id="sm-add-lname" placeholder="Enter last name" style="width:100%;height:32px;">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Date of Birth</label>
+                <input type="date" class="sc-input" id="sm-add-dob" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Gender</label>
+                <select class="sc-input" id="sm-add-gender" style="width:100%;height:32px;">
+                  <option value="">Select Gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Email Address <span style="color:#E84040;">*</span></label>
+              <input type="email" class="sc-input" id="sm-add-email" placeholder="Enter email address" style="width:100%;height:32px;">
+            </div>
+          </div>
+
+          <!-- Employment Information -->
+          <div style="margin-bottom:18px;border-top:1px solid var(--qm-border);padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--qm-navy);border-left:3px solid var(--qm-teal);padding-left:10px;margin-bottom:12px;">Employment Information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Employee ID <span style="color:#E84040;">*</span></label>
+                <input type="text" class="sc-input" id="sm-add-empid" placeholder="Auto-generated" readonly style="width:100%;height:32px;background:#F0F4FA;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Department <span style="color:#E84040;">*</span></label>
+                <select class="sc-input" id="sm-add-dept" style="width:100%;height:32px;">
+                  <option value="">Select Department</option>
+                  <option>IT DEPARTMENT</option><option>ADMINISTRATION</option><option>MARKETING</option>
+                  <option>LABORATORY</option><option>RADIOLOGY</option><option>PATHOLOGY</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Job Title <span style="color:#E84040;">*</span></label>
+                <select class="sc-input" id="sm-add-jobtitle" style="width:100%;height:32px;">
+                  <option value="">Select Job Title</option>
+                  <option>Managing Director</option><option>Manager</option><option>Senior Executive</option>
+                  <option>Executive</option><option>Assistant</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Job Type <span style="color:#E84040;">*</span></label>
+                <select class="sc-input" id="sm-add-jobtype" style="width:100%;height:32px;">
+                  <option value="">Select Job Type</option>
+                  <option>Permanent</option><option>Contract</option><option>Part-time</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Join Date <span style="color:#E84040;">*</span></label>
+                <input type="date" class="sc-input" id="sm-add-joindate" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Contact Number</label>
+                <input type="tel" class="sc-input" id="sm-add-contact" placeholder="Enter phone number" style="width:100%;height:32px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Actions -->
+          <div style="display:flex;gap:8px;margin-top:20px;border-top:1px solid var(--qm-border);padding-top:16px;">
+            <button onclick="smSaveStaff()" style="flex:1;background:linear-gradient(135deg,#22A06B,#1E8A55);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-check"></i> Save Staff</button>
+            <button onclick="smCloseAddModal()" style="flex:1;background:#6B7FA3;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-x"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ ADD USER MODAL ════ -->
+    <div id="um-add-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;">
+      <div style="background:#fff;border-radius:12px;width:90%;max-width:550px;max-height:90vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.2);">
+        <!-- Modal Header -->
+        <div style="background:linear-gradient(90deg,var(--qm-teal),#1B9E8A);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="color:#fff;font-size:15px;font-weight:700;"><i class="ti ti-user-shield" style="margin-right:8px;"></i>Create New User</span>
+          <button onclick="umCloseAddModal()" style="background:transparent;border:none;color:#fff;cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button>
+        </div>
+
+        <!-- Modal Content -->
+        <div style="padding:20px;">
+          <!-- User Information -->
+          <div style="margin-bottom:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--qm-navy);border-left:3px solid var(--qm-teal);padding-left:10px;margin-bottom:12px;">User Account Information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Username <span style="color:#E84040;">*</span></label>
+                <input type="text" class="sc-input" id="um-add-username" placeholder="Enter username" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">User Type <span style="color:#E84040;">*</span></label>
+                <select class="sc-input" id="um-add-usertype" style="width:100%;height:32px;">
+                  <option value="">Select Type</option>
+                  <option>Back Office</option><option>Doctor</option><option>Admin</option>
+                  <option>Lab Technician</option><option>Receptionist</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Password <span style="color:#E84040;">*</span></label>
+                <input type="password" class="sc-input" id="um-add-password" placeholder="Enter password" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Confirm Password <span style="color:#E84040;">*</span></label>
+                <input type="password" class="sc-input" id="um-add-confirm-pwd" placeholder="Confirm password" style="width:100%;height:32px;">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Email Address <span style="color:#E84040;">*</span></label>
+                <input type="email" class="sc-input" id="um-add-email" placeholder="Enter email" style="width:100%;height:32px;">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Mobile Number</label>
+                <input type="tel" class="sc-input" id="um-add-mobile" placeholder="Enter mobile" style="width:100%;height:32px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Employee Link -->
+          <div style="margin-bottom:18px;border-top:1px solid var(--qm-border);padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--qm-navy);border-left:3px solid var(--qm-teal);padding-left:10px;margin-bottom:12px;">Link to Employee</div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--qm-muted);text-transform:uppercase;margin-bottom:6px;display:block;">Employee <span style="color:#E84040;">*</span></label>
+                <div style="display:flex;gap:5px;">
+                  <input type="text" class="sc-input" id="um-add-emp-search" placeholder="Search employee..." style="flex:1;height:32px;">
+                  <button onclick="umSearchEmployee()" style="background:var(--qm-teal);color:#fff;border:none;border-radius:6px;width:40px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ti ti-search"></i></button>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label style="font-size:10px;color:var(--qm-muted);margin-bottom:4px;display:block;">Emp ID / Name</label>
+                <div style="padding:8px 12px;background:#F0F4FA;border:1px solid var(--qm-border);border-radius:6px;font-size:12px;color:var(--qm-muted);" id="um-add-emp-display">Not selected</div>
+              </div>
+              <div>
+                <label style="font-size:10px;color:var(--qm-muted);margin-bottom:4px;display:block;">Department</label>
+                <div style="padding:8px 12px;background:#F0F4FA;border:1px solid var(--qm-border);border-radius:6px;font-size:12px;color:var(--qm-muted);" id="um-add-dept-display">--</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Permissions -->
+          <div style="margin-bottom:18px;border-top:1px solid var(--qm-border);padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--qm-navy);border-left:3px solid var(--qm-teal);padding-left:10px;margin-bottom:12px;">Permissions</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--qm-navy);">
+                <input type="checkbox" id="um-add-perm-view" style="width:16px;height:16px;cursor:pointer;">
+                View Records
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--qm-navy);">
+                <input type="checkbox" id="um-add-perm-create" style="width:16px;height:16px;cursor:pointer;">
+                Create Records
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--qm-navy);">
+                <input type="checkbox" id="um-add-perm-edit" style="width:16px;height:16px;cursor:pointer;">
+                Edit Records
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--qm-navy);">
+                <input type="checkbox" id="um-add-perm-delete" style="width:16px;height:16px;cursor:pointer;">
+                Delete Records
+              </label>
+            </div>
+          </div>
+
+          <!-- Modal Actions -->
+          <div style="display:flex;gap:8px;margin-top:20px;border-top:1px solid var(--qm-border);padding-top:16px;">
+            <button onclick="umSaveUser()" style="flex:1;background:linear-gradient(135deg,var(--qm-teal),#1B9E8A);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-check"></i> Create User</button>
+            <button onclick="umCloseAddModal()" style="flex:1;background:#6B7FA3;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-x"></i> Cancel</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ─── OPD APPOINTMENT ─── -->
@@ -8870,6 +9076,127 @@
     if (s)  s.value = '';
     umRenderTable();
   }
+
+  /* ════ STAFF MANAGEMENT MODAL ════ */
+  function smOpenAddModal() {
+    const modal = document.getElementById('sm-add-modal');
+    if (modal) {
+      modal.style.display = 'flex';
+      document.getElementById('sm-add-fname').focus();
+    }
+  }
+
+  function smCloseAddModal() {
+    const modal = document.getElementById('sm-add-modal');
+    if (modal) {
+      modal.style.display = 'none';
+      // Reset form
+      document.getElementById('sm-add-fname').value = '';
+      document.getElementById('sm-add-lname').value = '';
+      document.getElementById('sm-add-dob').value = '';
+      document.getElementById('sm-add-gender').value = '';
+      document.getElementById('sm-add-email').value = '';
+      document.getElementById('sm-add-empid').value = '';
+      document.getElementById('sm-add-dept').value = '';
+      document.getElementById('sm-add-jobtitle').value = '';
+      document.getElementById('sm-add-jobtype').value = '';
+      document.getElementById('sm-add-joindate').value = '';
+      document.getElementById('sm-add-contact').value = '';
+    }
+  }
+
+  function smSaveStaff() {
+    const fname = document.getElementById('sm-add-fname').value;
+    const lname = document.getElementById('sm-add-lname').value;
+    const email = document.getElementById('sm-add-email').value;
+    const dept = document.getElementById('sm-add-dept').value;
+    const jobtitle = document.getElementById('sm-add-jobtitle').value;
+    const jobtype = document.getElementById('sm-add-jobtype').value;
+    const joindate = document.getElementById('sm-add-joindate').value;
+
+    if (!fname || !lname || !email || !dept || !jobtitle || !jobtype || !joindate) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    alert('Staff member added successfully!');
+    smCloseAddModal();
+  }
+
+  /* ════ USER MANAGEMENT MODAL ════ */
+  function umOpenAddModal() {
+    const modal = document.getElementById('um-add-modal');
+    if (modal) {
+      modal.style.display = 'flex';
+      document.getElementById('um-add-username').focus();
+    }
+  }
+
+  function umCloseAddModal() {
+    const modal = document.getElementById('um-add-modal');
+    if (modal) {
+      modal.style.display = 'none';
+      // Reset form
+      document.getElementById('um-add-username').value = '';
+      document.getElementById('um-add-usertype').value = '';
+      document.getElementById('um-add-password').value = '';
+      document.getElementById('um-add-confirm-pwd').value = '';
+      document.getElementById('um-add-email').value = '';
+      document.getElementById('um-add-mobile').value = '';
+      document.getElementById('um-add-emp-search').value = '';
+      document.getElementById('um-add-emp-display').textContent = 'Not selected';
+      document.getElementById('um-add-dept-display').textContent = '--';
+      document.getElementById('um-add-perm-view').checked = false;
+      document.getElementById('um-add-perm-create').checked = false;
+      document.getElementById('um-add-perm-edit').checked = false;
+      document.getElementById('um-add-perm-delete').checked = false;
+    }
+  }
+
+  function umSearchEmployee() {
+    const searchVal = document.getElementById('um-add-emp-search').value;
+    if (searchVal.trim()) {
+      document.getElementById('um-add-emp-display').textContent = 'EMP-001 / ' + searchVal;
+      document.getElementById('um-add-dept-display').textContent = 'General Medicine';
+    } else {
+      alert('Please enter employee name or ID');
+    }
+  }
+
+  function umSaveUser() {
+    const username = document.getElementById('um-add-username').value;
+    const usertype = document.getElementById('um-add-usertype').value;
+    const password = document.getElementById('um-add-password').value;
+    const confirmPwd = document.getElementById('um-add-confirm-pwd').value;
+    const email = document.getElementById('um-add-email').value;
+    const empDisplay = document.getElementById('um-add-emp-display').textContent;
+
+    if (!username || !usertype || !password || !confirmPwd || !email) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    if (password !== confirmPwd) {
+      alert('Passwords do not match');
+      return;
+    }
+
+    if (empDisplay === 'Not selected') {
+      alert('Please link an employee');
+      return;
+    }
+
+    alert('User created successfully!');
+    umCloseAddModal();
+  }
+
+  /* ════ MODAL CLOSE ON ESC KEY ════ */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (document.getElementById('sm-add-modal')?.style.display === 'flex') smCloseAddModal();
+      if (document.getElementById('um-add-modal')?.style.display === 'flex') umCloseAddModal();
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', () => { renderPtTable(); });
 </script>
